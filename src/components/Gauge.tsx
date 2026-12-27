@@ -4,10 +4,10 @@ export default function Gauge({ value, label }: { value: number; label: string }
   const d = "M 20 100 A 80 80 0 0 1 180 100";
   return (
     <svg viewBox="0 0 200 124" className="gauge" role="img" aria-label={`${label}: ${ok ? Math.round(v) : "not available"}`}>
-      <path d={d} fill="none" stroke="#273041" strokeWidth="16" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#e2e7ef" strokeWidth="16" strokeLinecap="round" />
       <path d={d} fill="none" stroke={color} strokeWidth="16" strokeLinecap="round" strokeDasharray={`${(C * v) / 100} ${C}`} style={{ transition: "stroke-dasharray .5s, stroke .5s" }} />
-      <text x="100" y="92" textAnchor="middle" fontSize="38" fontWeight="700" fill="#e8edf5">{ok ? Math.round(v) : "--"}</text>
-      <text x="100" y="116" textAnchor="middle" fontSize="12" fill="#93a0b5">{label}</text>
+      <text x="100" y="92" textAnchor="middle" fontSize="38" fontWeight="700" fill="#172033">{ok ? Math.round(v) : "--"}</text>
+      <text x="100" y="116" textAnchor="middle" fontSize="12" fill="#566179">{label}</text>
     </svg>
   );
 }
