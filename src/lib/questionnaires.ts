@@ -71,3 +71,19 @@ export function scoreRula(a: Ans) {
   const r = side("R"), l = side("L"), final = Math.max(r.final, l.final);
   return { rula_right_arm_wrist: r.arm, rula_left_arm_wrist: l.arm, rula_neck_trunk_leg: body, rula_right: r.final, rula_left: l.final, rula_final: final, rula_action_level: Math.ceil(final / 2) };
 }
+
+// CSV columns named after the real questions, in question order
+export function itemColumns(name: string, a: Ans): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  if (name === "NASA-TLX") TLX.forEach(([k, q]) => { out[q.split(":")[0]] = a[k] ?? ""; });
+  else if (name === "CVS-Q") CVSQ.forEach((s, i) => {
+    out[`${s} - frequency (0-2)`] = a[`f${i}`] ?? "";
+    out[`${s} - intensity (0-2)`] = a[`f${i}`] === 0 ? 0 : a[`n${i}`] ?? "";
+  });
+  else STEPS.forEach(({ key, part, q }) => {
+    const col = `${part}: ${q.label.replace(/^\d\. /, "")}`;
+    out[col] = a[key] === undefined ? "" : q.base[a[key]!][0];
+    q.extra?.forEach(([k, t]) => { out[`${col} - ${t}`] = a[`${key}_${k}`] ? "Yes" : "No"; });
+  });
+  return out;
+}
