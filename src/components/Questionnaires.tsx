@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { CVSQ, TLX, scoreCvsq, scoreRula, scoreTlx, type Ans } from "@/lib/questionnaires";
+import { CVSQ, TLX, itemColumns, scoreCvsq, scoreRula, scoreTlx, type Ans } from "@/lib/questionnaires";
 import { downloadText, toCsv } from "@/lib/csv";
 import RulaWizard from "./RulaWizard";
 import type { Row } from "@/lib/types";
@@ -31,7 +31,7 @@ export default function Questionnaires({ onRows }: { onRows: (r: Row[]) => void 
     if (!score) return;
     const base: Row = { participant: pid.trim(), phase: when, questionnaire: name, timestamp: new Date().toISOString(), ...score };
     const full: Row = { ...base };
-    Object.entries(a).forEach(([k, v]) => { full[`item_${k}`] = v ?? ""; });
+    Object.assign(full, itemColumns(name, a));
     downloadText(`${pid.trim()}_${when}_${name}_${stamp()}.csv`, toCsv([full]));
     keep([...rows, base]); setAll(p => ({ ...p, [name]: {} }));
   };
