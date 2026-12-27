@@ -7,10 +7,10 @@ const fmt = (v: number | string | null | undefined): string => {
 };
 export function toCsv(rows: Row[], columns?: readonly string[]): string {
   const cols = columns ? [...columns] : rows.length ? Object.keys(rows[0]) : [];
-  return [cols.join(","), ...rows.map(r => cols.map(c => fmt(r[c])).join(","))].join("\n") + "\n";
+  return [cols.map(fmt).join(","), ...rows.map(r => cols.map(c => fmt(r[c])).join(","))].join("\n") + "\n";
 }
 export function downloadText(filename: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + text], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
